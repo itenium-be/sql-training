@@ -34,7 +34,7 @@ function AwardRow({ award, overview }: { award: ExerciseAward; overview: AdminOv
       {open && (
         <div className="adm-sols">
           <div className="adm-sol adm-ref">
-            <div className="adm-sol-head"><span className="adm-sol-tag" style={{ color: 'var(--df-cream)' }}>★ Reference solution</span><span className="adm-sol-right">{ref && <span className="adm-sub">{ref.points} pts</span>}<CopyButton text={ref?.solution} /></span></div>
+            <div className="adm-sol-head"><span className="adm-sol-tag" style={{ color: 'var(--df-strong)' }}>★ Reference solution</span><span className="adm-sol-right">{ref && <span className="adm-sub">{ref.points} pts</span>}<CopyButton text={ref?.solution} /></span></div>
             <pre>{ref?.solution ?? '—'}</pre>
           </div>
           {wins.length

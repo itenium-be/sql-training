@@ -52,6 +52,13 @@ if [ "$RESET" = 1 ]; then
   [ "$answer" = "y" ] || [ "$answer" = "Y" ] || { echo "Aborted"; exit 1; }
 fi
 
+EVENT_EXPORTS=""
+for var in THEME EVENT_NAME EVENT_YEAR EVENT_DATE EVENT_VENUE; do
+  val="$(get_env "$var")"
+  val="${val#\"}"; val="${val%\"}"
+  [ -n "$val" ] && EVENT_EXPORTS+="export $var=$(printf %q "$val"); "
+done
+
 echo "Copying files to $(target):$MINIPC_DIR"
 ssh "$(target)" "mkdir -p '$MINIPC_DIR' && find '$MINIPC_DIR' -mindepth 1 -maxdepth 1 ! -name .env -exec rm -rf {} +"
 tar czf - \
@@ -63,10 +70,11 @@ tar czf - \
   --exclude=dist \
   . | ssh "$(target)" "tar xzf - -C '$MINIPC_DIR'"
 
-ssh "$(target)" bash -s -- "$MINIPC_DIR" "$RESET" <<'REMOTE'
+ssh "$(target)" bash -s -- "$MINIPC_DIR" "$RESET" "$EVENT_EXPORTS" <<'REMOTE'
 set -euo pipefail
 cd "$1"
 RESET="$2"
+eval "$3"
 
 command -v docker >/dev/null || { echo "docker is not installed on the minipc" >&2; exit 1; }
 

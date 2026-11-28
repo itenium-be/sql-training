@@ -4,17 +4,17 @@ import { highlightCode, tags as t } from "@lezer/highlight";
 
 export const sqlDialect = (game: string) => game === 'Worldcup' ? MSSQL : PostgreSQL;
 
-export const devfestHighlight = HighlightStyle.define([
-  { tag: t.keyword, color: '#e9b44c', fontWeight: '600' },
-  { tag: [t.operatorKeyword, t.operator], color: '#e3a066' },
-  { tag: [t.string, t.special(t.string)], color: '#a9c97a' },
-  { tag: [t.number, t.bool, t.null], color: '#e98a5b' },
-  { tag: [t.typeName, t.standard(t.name)], color: '#7fb8d4' },
-  { tag: [t.function(t.variableName), t.function(t.name)], color: '#f0d28a' },
-  { tag: [t.lineComment, t.blockComment, t.comment], color: '#8a7a5c', fontStyle: 'italic' },
-  { tag: t.special(t.name), color: '#d9b8f0' },
-  { tag: [t.punctuation, t.paren, t.squareBracket, t.brace, t.separator], color: '#bfae8a' },
-  { tag: t.name, color: '#f0e2c2' },
+export const editorHighlight = HighlightStyle.define([
+  { tag: t.keyword, color: 'var(--df-syn-keyword)', fontWeight: '600' },
+  { tag: [t.operatorKeyword, t.operator], color: 'var(--df-syn-operator)' },
+  { tag: [t.string, t.special(t.string)], color: 'var(--df-syn-string)' },
+  { tag: [t.number, t.bool, t.null], color: 'var(--df-syn-number)' },
+  { tag: [t.typeName, t.standard(t.name)], color: 'var(--df-syn-type)' },
+  { tag: [t.function(t.variableName), t.function(t.name)], color: 'var(--df-syn-function)' },
+  { tag: [t.lineComment, t.blockComment, t.comment], color: 'var(--df-syn-comment)', fontStyle: 'italic' },
+  { tag: t.special(t.name), color: 'var(--df-syn-special)' },
+  { tag: [t.punctuation, t.paren, t.squareBracket, t.brace, t.separator], color: 'var(--df-syn-punctuation)' },
+  { tag: t.name, color: 'var(--df-syn-name)' },
 ]);
 
 export type SqlSegment = { text: string; className: string };
@@ -22,7 +22,7 @@ export type SqlSegment = { text: string; className: string };
 export function highlightSql(query: string, game: string): SqlSegment[] {
   const tree = sqlDialect(game).language.parser.parse(query);
   const segments: SqlSegment[] = [];
-  highlightCode(query, tree, devfestHighlight,
+  highlightCode(query, tree, editorHighlight,
     (text, className) => segments.push({ text, className }),
     () => segments.push({ text: '\n', className: '' }));
   return segments;

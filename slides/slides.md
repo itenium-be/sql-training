@@ -34,13 +34,13 @@ layout: default
 ---
 
 <span class="eyebrow">What</span>
-<h1 class="!mb-1">The <span class="gradient-gold">Competition</span></h1>
+<h1 class="!mb-1">The <span class="gradient-1">Competition</span></h1>
 
 <div class="zone-gain">You gain</div>
 <div class="award-grid">
   <div class="award" v-click><div class="chip" style="color:var(--c-correct)"><svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg></div><div class="l"><b>Correct</b><span>A right answer</span></div><div class="bonus" style="color:var(--c-correct)">base</div></div>
-  <div class="award" v-click><div class="chip" style="color:var(--df-gold)"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></div><div class="l"><b>Fastest</b><span>Shortest time on the clock<br><em style="font-style:normal;opacity:.75;font-size:.76rem">Timer starts when first viewing the question</em></span></div><div class="bonus">+6</div></div>
-  <div class="award" v-click><div class="chip" style="color:var(--df-orange-1)"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><div class="l"><b>Shortest</b><span>Fewest chars</span></div><div class="bonus">+6</div></div>
+  <div class="award" v-click><div class="chip" style="color:var(--df-accent)"><svg viewBox="0 0 24 24"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg></div><div class="l"><b>Fastest</b><span>Shortest time on the clock<br><em style="font-style:normal;opacity:.75;font-size:.76rem">Timer starts when first viewing the question</em></span></div><div class="bonus">+6</div></div>
+  <div class="award" v-click><div class="chip" style="color:var(--df-cta-1)"><svg viewBox="0 0 24 24"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><div class="l"><b>Shortest</b><span>Fewest chars</span></div><div class="bonus">+6</div></div>
   <div class="award" v-click><div class="chip" style="color:var(--c-leanest)"><svg viewBox="0 0 24 24"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/><path d="M2 21c0-3 1.85-5.36 5.08-6"/></svg></div><div class="l"><b>Leanest</b><span>Fewest reads</span></div><div class="bonus">+6</div></div>
 </div>
 
@@ -57,7 +57,7 @@ layout: default
 ---
 
 <span class="eyebrow">What</span>
-<h1 class="!mb-1">Four <span class="gradient-gold">playgrounds</span></h1>
+<h1 class="!mb-1">Four <span class="gradient-1">playgrounds</span></h1>
 
 <div class="posters">
   <div class="poster" v-click>
@@ -104,7 +104,7 @@ layout: default
 ---
 
 <span class="eyebrow">Internet &amp; AI</span>
-<h1>Use it to <span class="gradient-gold">learn</span>, not to <span class="gradient-copper">win</span></h1>
+<h1>Use it to <span class="gradient-1">learn</span>, not to <span class="gradient-2">win</span></h1>
 
 <div class="ai-rules">
   <div class="ai-rule" v-click><span class="mark ok">✓</span><b>Look it up</b><span>Docs, Stack Overflow, AI: syntax, functions, error messages.</span></div>
@@ -124,10 +124,10 @@ layout: default
 ---
 
 <span class="eyebrow">How</span>
-<h1 class="!mb-3">How it <span class="gradient-gold">works</span></h1>
+<h1 class="!mb-3">How it <span class="gradient-1">works</span></h1>
 
 <div class="tour-frame">
-  <iframe :src="`${$slidev.configs.gameUrl}/tutorial?loop`" title="Tutorial: a guided tour of the game" />
+  <iframe :src="`${$slidev.configs.gameUrl}/tutorial?loop&theme=${$theme}`" title="Tutorial: a guided tour of the game" />
 </div>
 
 <img src="/img/itenium-logo.png" class="brand" alt="itenium" />
@@ -136,7 +136,7 @@ layout: default
 layout: default
 ---
 
-<h1 class="!mb-2">Let’s get this <span class="gradient-copper">party</span> started!</h1>
+<h1 class="!mb-2">Let’s get this <span class="gradient-2">party</span> started!</h1>
 
 <JoinCards steps />
 
@@ -155,7 +155,7 @@ disabled: true
     <a class="social" href="https://www.instagram.com/itenium/" target="_blank"><img src="/icons/instagram.png" alt="" />@itenium</a>
     <a class="social" href="https://x.com/itenium_be" target="_blank"><img src="/icons/x.png" alt="" />@itenium_be</a>
     <a class="social" href="https://www.linkedin.com/company/itenium/posts/?feedView=all" target="_blank"><img src="/icons/linkedin.png" alt="" />itenium</a>
-    <a class="social" href="https://github.com/itenium-be" target="_blank"><img src="/icons/github.png" alt="" style="background: var(--df-cream); border-radius: 50%; padding: 4px" />itenium-be</a>
+    <a class="social" href="https://github.com/itenium-be" target="_blank"><img src="/icons/github.png" alt="" style="background: var(--df-strong); border-radius: 50%; padding: 4px" />itenium-be</a>
     <a class="social" href="https://itenium.be/" target="_blank"><img src="/icons/www.png" alt="" />itenium.be</a>
     <a class="social" href="https://www.youtube.com/channel/UCot8h-KwjxhLG-QYQppYjZQ" target="_blank"><img src="/icons/youtube.png" alt="" />@itenium</a>
     <a class="social" href="https://www.facebook.com/itenium.be" target="_blank"><img src="/icons/facebook.png" alt="" />itenium.be</a>

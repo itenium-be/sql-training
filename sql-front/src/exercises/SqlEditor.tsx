@@ -12,7 +12,7 @@ import { loadSchema } from "./loadSchema";
 import { ExerciseId } from "./exerciseModels";
 import { pingActivity } from "./activityPing";
 import { telemetryExtension } from "./editorTelemetry";
-import { devfestHighlight, sqlDialect } from "./sqlHighlight";
+import { editorHighlight, sqlDialect } from "./sqlHighlight";
 
 const SUBMIT_EVENT = 'sql-editor-submit';
 
@@ -33,53 +33,53 @@ const tabCompletionKeymap = Prec.highest(keymap.of([{
 
 type SqlProblem = { message: string; from: number; to: number };
 
-const devfestTheme = EditorView.theme({
+const editorTheme = EditorView.theme({
   '&': {
-    color: 'var(--df-cream)',
+    color: 'var(--df-strong)',
     backgroundColor: 'var(--df-bg-raised)',
-    border: '1px solid var(--df-border-soft)',
-    borderRadius: '12px',
+    border: 'var(--df-border-width) solid var(--df-border-soft)',
+    borderRadius: 'calc(12px * var(--df-round))',
     fontSize: '17px',
   },
   '&.cm-focused': {
     outline: 'none',
-    borderColor: 'var(--df-gold-deep)',
+    borderColor: 'var(--df-accent-deep)',
   },
   '.cm-scroller': {
-    fontFamily: "'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace",
+    fontFamily: 'var(--df-font-mono)',
     lineHeight: '1.6',
     fontVariantLigatures: 'none',
   },
-  '.cm-content': { caretColor: 'var(--df-gold)', padding: '10px 0' },
-  '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--df-gold)', borderLeftWidth: '2px' },
+  '.cm-content': { caretColor: 'var(--df-accent)', padding: '10px 0' },
+  '.cm-cursor, .cm-dropCursor': { borderLeftColor: 'var(--df-accent)', borderLeftWidth: '2px' },
   '&.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground, .cm-selectionBackground, ::selection': {
-    backgroundColor: 'rgba(233, 180, 76, 0.25) !important',
+    backgroundColor: 'rgba(var(--df-accent-rgb), 0.25) !important',
   },
   '.cm-gutters': {
     backgroundColor: 'var(--df-surface)',
     color: 'var(--df-muted)',
     border: 'none',
-    borderTopLeftRadius: '12px',
-    borderBottomLeftRadius: '12px',
+    borderTopLeftRadius: 'calc(12px * var(--df-round))',
+    borderBottomLeftRadius: 'calc(12px * var(--df-round))',
   },
-  '.cm-activeLine': { backgroundColor: 'rgba(233, 180, 76, 0.06)' },
-  '.cm-activeLineGutter': { backgroundColor: 'rgba(233, 180, 76, 0.12)', color: 'var(--df-cream)' },
+  '.cm-activeLine': { backgroundColor: 'rgba(var(--df-accent-rgb), 0.06)' },
+  '.cm-activeLineGutter': { backgroundColor: 'rgba(var(--df-accent-rgb), 0.12)', color: 'var(--df-strong)' },
   '.cm-placeholder': { color: 'var(--df-muted)' },
-  '.cm-matchingBracket': { backgroundColor: 'rgba(233, 180, 76, 0.2)', outline: 'none' },
+  '.cm-matchingBracket': { backgroundColor: 'rgba(var(--df-accent-rgb), 0.2)', outline: 'none' },
   '.cm-tooltip': {
     backgroundColor: 'var(--df-surface)',
-    color: 'var(--df-cream)',
+    color: 'var(--df-strong)',
     border: '1px solid var(--df-border)',
-    borderRadius: '10px',
+    borderRadius: 'calc(10px * var(--df-round))',
     overflow: 'hidden',
   },
   '.cm-tooltip-autocomplete > ul > li': { padding: '3px 10px !important' },
   '.cm-tooltip-autocomplete > ul > li[aria-selected]': {
-    backgroundColor: 'rgba(233, 180, 76, 0.2)',
-    color: 'var(--df-cream)',
+    backgroundColor: 'rgba(var(--df-accent-rgb), 0.2)',
+    color: 'var(--df-strong)',
   },
   '.cm-completionDetail': { color: 'var(--df-muted)' },
-  '.cm-diagnostic-error': { borderLeftColor: '#ef6b5b' },
+  '.cm-diagnostic-error': { borderLeftColor: 'var(--df-danger)' },
   '.cm-lintRange-error': {
     backgroundImage: "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='6' height='3'%3E%3Cpath d='m0 3 l2 -2 l1 0 l2 2 l1 0' stroke='%23ef6b5b' fill='none' stroke-width='1.2'/%3E%3C/svg%3E\")",
   },
@@ -132,8 +132,8 @@ export function SqlEditor({ game, exerciseId, value, onChange, onSubmit, height 
     return [
     sql({ dialect, schema, upperCaseKeywords: true }),
     dialect.language.data.of({ autocomplete: columnCompletions }),
-    syntaxHighlighting(devfestHighlight),
-    devfestTheme,
+    syntaxHighlighting(editorHighlight),
+    editorTheme,
     EditorView.lineWrapping,
     placeholder(window.matchMedia('(pointer: coarse)').matches ? 'Enter your SQL…' : 'Enter your SQL… (Ctrl+Enter to submit)'),
     lintGutter(),

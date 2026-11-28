@@ -59,7 +59,7 @@ export function PlayersTab({ overview, entities, now, onDisqualify }: PlayersTab
               <div className="adm-pc-hd">
                 <Avatar index={avatarIndex(p)} label={p.name} size={38} />
                 <div>
-                  <strong style={{ color: 'var(--df-cream)' }}><s>{p.name}</s></strong>
+                  <strong style={{ color: 'var(--df-strong)' }}><s>{p.name}</s></strong>
                   <div className="adm-sub">disqualified</div>
                 </div>
                 <span className="adm-frac">{solved}/{total}</span>
@@ -76,7 +76,7 @@ export function PlayersTab({ overview, entities, now, onDisqualify }: PlayersTab
             <div className="adm-pc-hd">
               <Avatar index={avatarIndex(p)} label={p.name} size={38} />
               <div>
-                <strong style={{ color: 'var(--df-cream)' }}>{p.name}</strong>
+                <strong style={{ color: 'var(--df-strong)' }}>{p.name}</strong>
                 <div className="adm-sub">{sub}</div>
               </div>
               <span className="adm-frac">{solved}/{total}</span>

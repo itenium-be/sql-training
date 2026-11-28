@@ -1,0 +1,330 @@
+/* Shared by sql-front and slides. Select with data-theme on <html>. */
+
+:root {
+  --df-bg: #16100a;
+  --df-bg-rgb: 22, 16, 10;
+  --df-bg-raised: #1f170f;
+  --df-bg-raised-rgb: 31, 23, 15;
+  --df-surface: #241a11;
+  --df-border: #4a3820;
+  --df-border-soft: #33271a;
+  --df-strong: #f0e2c2;
+  --df-strong-rgb: 240, 226, 194;
+  --df-text: #d6c49e;
+  --df-muted: #a38e66;
+  --df-muted-rgb: 163, 142, 102;
+  --df-faint: #6f5c3c;
+  --df-accent: #e9b44c;
+  --df-accent-rgb: 233, 180, 76;
+  --df-accent-deep: #c99a3e;
+  --df-accent-deep-rgb: 201, 154, 62;
+  --df-accent-2: #c47a35;
+  --df-accent-2-rgb: 196, 122, 53;
+  --df-highlight: #f0d28a;
+  --df-cta-1: #d8862f;
+  --df-cta-2: #b2472a;
+  --df-cta-rgb: 216, 134, 47;
+  --df-cta-text: #fff;
+  --df-cta-shadow: 0 8px 28px rgba(var(--df-cta-rgb), 0.35);
+  --df-contrast-bg: #fbf8f2;
+  --df-contrast-fg: #1b1a2e;
+  --df-danger: #ef6b5b;
+  --df-danger-rgb: 239, 107, 91;
+  --df-danger-soft: #ffb4b4;
+  --df-penalty: #cf6a52;
+  --df-penalty-rgb: 207, 106, 82;
+  --df-success: #a9c97a;
+  --df-success-rgb: 169, 201, 122;
+  --df-success-strong: #cbe3a6;
+  --df-success-2: #7cc47a;
+  --df-success-2-rgb: 124, 196, 122;
+  --df-shade-rgb: 10, 6, 2;
+  --df-font: 'Plus Jakarta Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --df-font-heading: var(--df-font);
+  --df-font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --df-heading-weight: 800;
+  --df-heading-spacing: -0.02em;
+  --df-heading-transform: none;
+  --df-radius: 14px;
+  --df-radius-lg: 20px;
+  --df-pill: 999px;
+  --df-round: 1;
+  --df-border-width: 1px;
+  --df-page-bg:
+    radial-gradient(1200px 600px at 50% -10%, rgba(var(--df-accent-deep-rgb), 0.16), transparent 70%),
+    var(--df-bg);
+  --df-syn-keyword: #e9b44c;
+  --df-syn-operator: #e3a066;
+  --df-syn-string: #a9c97a;
+  --df-syn-number: #e98a5b;
+  --df-syn-type: #7fb8d4;
+  --df-syn-function: #f0d28a;
+  --df-syn-comment: #8a7a5c;
+  --df-syn-special: #d9b8f0;
+  --df-syn-punctuation: #bfae8a;
+  --df-syn-name: #f0e2c2;
+}
+
+/* ---------- Terminal: green phosphor CRT ---------- */
+
+[data-theme=terminal] {
+  --df-bg: #030803;
+  --df-bg-rgb: 3, 8, 3;
+  --df-bg-raised: #071207;
+  --df-bg-raised-rgb: 7, 18, 7;
+  --df-surface: #0b1a0b;
+  --df-border: #1f6b2c;
+  --df-border-soft: #123d19;
+  --df-strong: #b8ffc4;
+  --df-strong-rgb: 184, 255, 196;
+  --df-text: #7fe08f;
+  --df-muted: #3f9a4f;
+  --df-muted-rgb: 63, 154, 79;
+  --df-faint: #24582e;
+  --df-accent: #39ff6a;
+  --df-accent-rgb: 57, 255, 106;
+  --df-accent-deep: #22c24c;
+  --df-accent-deep-rgb: 34, 194, 76;
+  --df-accent-2: #ffb000;
+  --df-accent-2-rgb: 255, 176, 0;
+  --df-highlight: #ffd866;
+  --df-cta-1: #39ff6a;
+  --df-cta-2: #39ff6a;
+  --df-cta-rgb: 57, 255, 106;
+  --df-cta-text: #021204;
+  --df-cta-shadow: 0 0 18px rgba(57, 255, 106, 0.45);
+  --df-contrast-bg: #ffb000;
+  --df-contrast-fg: #021204;
+  --df-danger: #ff5f56;
+  --df-danger-rgb: 255, 95, 86;
+  --df-danger-soft: #ffaaa5;
+  --df-penalty: #ff5f56;
+  --df-penalty-rgb: 255, 95, 86;
+  --df-success: #39ff6a;
+  --df-success-rgb: 57, 255, 106;
+  --df-success-strong: #b8ffc4;
+  --df-success-2: #39ff6a;
+  --df-success-2-rgb: 57, 255, 106;
+  --df-shade-rgb: 0, 4, 0;
+  --df-font: 'JetBrains Mono', ui-monospace, monospace;
+  --df-font-heading: 'VT323', 'JetBrains Mono', monospace;
+  --df-heading-weight: 400;
+  --df-heading-spacing: 0.02em;
+  --df-heading-transform: uppercase;
+  --df-radius: 0px;
+  --df-radius-lg: 0px;
+  --df-pill: 0px;
+  --df-round: 0;
+  --df-page-bg:
+    radial-gradient(ellipse at center, rgba(57, 255, 106, 0.07), transparent 70%),
+    var(--df-bg);
+  --df-syn-keyword: #39ff6a;
+  --df-syn-operator: #9dffb4;
+  --df-syn-string: #ffb000;
+  --df-syn-number: #ffd866;
+  --df-syn-type: #5ee8ff;
+  --df-syn-function: #d2ffdc;
+  --df-syn-comment: #2f7a3c;
+  --df-syn-special: #c9a0ff;
+  --df-syn-punctuation: #5fbf70;
+  --df-syn-name: #b8ffc4;
+}
+
+/* ---------- Synthwave: neon on deep purple ---------- */
+
+[data-theme=synthwave] {
+  --df-bg: #14072b;
+  --df-bg-rgb: 20, 7, 43;
+  --df-bg-raised: #1d0b3d;
+  --df-bg-raised-rgb: 29, 11, 61;
+  --df-surface: #261050;
+  --df-border: #5a2a8c;
+  --df-border-soft: #3a1a66;
+  --df-strong: #fdf0ff;
+  --df-strong-rgb: 253, 240, 255;
+  --df-text: #e2c8ff;
+  --df-muted: #a585d6;
+  --df-muted-rgb: 165, 133, 214;
+  --df-faint: #6a4a9a;
+  --df-accent: #ff3ea5;
+  --df-accent-rgb: 255, 62, 165;
+  --df-accent-deep: #c724b1;
+  --df-accent-deep-rgb: 199, 36, 177;
+  --df-accent-2: #2de2e6;
+  --df-accent-2-rgb: 45, 226, 230;
+  --df-highlight: #fede5d;
+  --df-cta-1: #ff3ea5;
+  --df-cta-2: #7b2ff7;
+  --df-cta-rgb: 255, 62, 165;
+  --df-cta-text: #fff;
+  --df-cta-shadow: 0 0 24px rgba(255, 62, 165, 0.6), 0 0 60px rgba(123, 47, 247, 0.4);
+  --df-contrast-bg: #2de2e6;
+  --df-contrast-fg: #14072b;
+  --df-danger: #ff6b6b;
+  --df-danger-rgb: 255, 107, 107;
+  --df-danger-soft: #ffb3c1;
+  --df-penalty: #ff6b6b;
+  --df-penalty-rgb: 255, 107, 107;
+  --df-success: #72f1b8;
+  --df-success-rgb: 114, 241, 184;
+  --df-success-strong: #b8ffe0;
+  --df-success-2: #72f1b8;
+  --df-success-2-rgb: 114, 241, 184;
+  --df-shade-rgb: 8, 2, 20;
+  --df-font: 'Space Grotesk', system-ui, sans-serif;
+  --df-font-heading: 'Orbitron', 'Space Grotesk', sans-serif;
+  --df-heading-weight: 900;
+  --df-heading-spacing: 0.04em;
+  --df-heading-transform: uppercase;
+  --df-radius: 6px;
+  --df-radius-lg: 10px;
+  --df-pill: 6px;
+  --df-round: 0.45;
+  --df-page-bg:
+    radial-gradient(900px 500px at 50% 0%, rgba(255, 62, 165, 0.22), transparent 70%),
+    radial-gradient(700px 400px at 100% 100%, rgba(45, 226, 230, 0.12), transparent 70%),
+    linear-gradient(180deg, #14072b, #0a0318);
+  --df-syn-keyword: #ff3ea5;
+  --df-syn-operator: #fe8dd0;
+  --df-syn-string: #fede5d;
+  --df-syn-number: #f97e72;
+  --df-syn-type: #2de2e6;
+  --df-syn-function: #72f1b8;
+  --df-syn-comment: #7a63a8;
+  --df-syn-special: #b893ff;
+  --df-syn-punctuation: #c7a8f0;
+  --df-syn-name: #fdf0ff;
+}
+
+/* ---------- Blueprint: technical drawing ---------- */
+
+[data-theme=blueprint] {
+  --df-bg: #0b2a4a;
+  --df-bg-rgb: 11, 42, 74;
+  --df-bg-raised: #0e335a;
+  --df-bg-raised-rgb: 14, 51, 90;
+  --df-surface: #123c68;
+  --df-border: #6fa8dc;
+  --df-border-soft: #2d5f8f;
+  --df-strong: #ffffff;
+  --df-strong-rgb: 255, 255, 255;
+  --df-text: #d6e8fa;
+  --df-muted: #8cb4dc;
+  --df-muted-rgb: 140, 180, 220;
+  --df-faint: #4f7aa6;
+  --df-accent: #ffe66d;
+  --df-accent-rgb: 255, 230, 109;
+  --df-accent-deep: #6fa8dc;
+  --df-accent-deep-rgb: 111, 168, 220;
+  --df-accent-2: #9fd4ff;
+  --df-accent-2-rgb: 159, 212, 255;
+  --df-highlight: #ffe66d;
+  --df-cta-1: #ffffff;
+  --df-cta-2: #ffffff;
+  --df-cta-rgb: 255, 255, 255;
+  --df-cta-text: #0b2a4a;
+  --df-cta-shadow: 4px 4px 0 rgba(111, 168, 220, 0.6);
+  --df-contrast-bg: #ffe66d;
+  --df-contrast-fg: #0b2a4a;
+  --df-danger: #ff8a80;
+  --df-danger-rgb: 255, 138, 128;
+  --df-danger-soft: #ffc2bc;
+  --df-penalty: #ff8a80;
+  --df-penalty-rgb: 255, 138, 128;
+  --df-success: #a8f0c6;
+  --df-success-rgb: 168, 240, 198;
+  --df-success-strong: #d8ffe8;
+  --df-success-2: #a8f0c6;
+  --df-success-2-rgb: 168, 240, 198;
+  --df-shade-rgb: 4, 20, 38;
+  --df-font: 'IBM Plex Sans', system-ui, sans-serif;
+  --df-font-heading: 'IBM Plex Mono', monospace;
+  --df-font-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --df-heading-weight: 600;
+  --df-heading-spacing: 0;
+  --df-heading-transform: uppercase;
+  --df-radius: 2px;
+  --df-radius-lg: 2px;
+  --df-pill: 2px;
+  --df-round: 0.15;
+  --df-page-bg:
+    linear-gradient(rgba(111, 168, 220, 0.18) 1px, transparent 1px) 0 0 / 100px 100px,
+    linear-gradient(90deg, rgba(111, 168, 220, 0.18) 1px, transparent 1px) 0 0 / 100px 100px,
+    linear-gradient(rgba(111, 168, 220, 0.08) 1px, transparent 1px) 0 0 / 20px 20px,
+    linear-gradient(90deg, rgba(111, 168, 220, 0.08) 1px, transparent 1px) 0 0 / 20px 20px,
+    #0b2a4a;
+  --df-syn-keyword: #ffe66d;
+  --df-syn-operator: #ffd0a0;
+  --df-syn-string: #a8f0c6;
+  --df-syn-number: #ffb38a;
+  --df-syn-type: #9fd4ff;
+  --df-syn-function: #ffffff;
+  --df-syn-comment: #6f93b8;
+  --df-syn-special: #d0b8ff;
+  --df-syn-punctuation: #8cb4dc;
+  --df-syn-name: #e8f3ff;
+}
+
+/* ---------- Brutalist: paper, ink and hard shadows ---------- */
+
+[data-theme=brutalist] {
+  --df-bg: #f3eee3;
+  --df-bg-rgb: 243, 238, 227;
+  --df-bg-raised: #ffffff;
+  --df-bg-raised-rgb: 255, 255, 255;
+  --df-surface: #e9e2d2;
+  --df-border: #111111;
+  --df-border-soft: #111111;
+  --df-strong: #111111;
+  --df-strong-rgb: 17, 17, 17;
+  --df-text: #222222;
+  --df-muted: #5c5750;
+  --df-muted-rgb: 92, 87, 80;
+  --df-faint: #8a8478;
+  --df-accent: #111111;
+  --df-accent-rgb: 17, 17, 17;
+  --df-accent-deep: #111111;
+  --df-accent-deep-rgb: 17, 17, 17;
+  --df-accent-2: #ff4d2e;
+  --df-accent-2-rgb: 255, 77, 46;
+  --df-highlight: #ffd400;
+  --df-cta-1: #ffd400;
+  --df-cta-2: #ffd400;
+  --df-cta-rgb: 255, 212, 0;
+  --df-cta-text: #111111;
+  --df-cta-shadow: 5px 5px 0 #111111;
+  --df-contrast-bg: #111111;
+  --df-contrast-fg: #ffd400;
+  --df-danger: #e0261b;
+  --df-danger-rgb: 224, 38, 27;
+  --df-danger-soft: #a3150d;
+  --df-penalty: #e0261b;
+  --df-penalty-rgb: 224, 38, 27;
+  --df-success: #127a2e;
+  --df-success-rgb: 18, 122, 46;
+  --df-success-strong: #0b5a20;
+  --df-success-2: #127a2e;
+  --df-success-2-rgb: 18, 122, 46;
+  --df-shade-rgb: 17, 17, 17;
+  --df-font: 'Space Grotesk', system-ui, sans-serif;
+  --df-font-heading: 'Archivo Black', 'Space Grotesk', sans-serif;
+  --df-heading-weight: 400;
+  --df-heading-spacing: -0.01em;
+  --df-heading-transform: uppercase;
+  --df-radius: 0px;
+  --df-radius-lg: 0px;
+  --df-pill: 0px;
+  --df-round: 0;
+  --df-border-width: 3px;
+  --df-page-bg: #f3eee3;
+  --df-syn-keyword: #0033cc;
+  --df-syn-operator: #b0006a;
+  --df-syn-string: #127a2e;
+  --df-syn-number: #c2410c;
+  --df-syn-type: #6b21a8;
+  --df-syn-function: #111111;
+  --df-syn-comment: #8a8478;
+  --df-syn-special: #9a3412;
+  --df-syn-punctuation: #444444;
+  --df-syn-name: #111111;
+}

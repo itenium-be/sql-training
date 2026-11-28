@@ -1,11 +1,11 @@
 {
   "$schema": "https://unpkg.com/knip@6/schema.json",
   "entry": [
-    "components/*.vue"
+    "components/*.vue",
+    "setup/*.ts"
   ],
   "ignoreDependencies": [
     "@fontsource/.*",
-    "@slidev/theme-default",
-    "vue"
+    "@slidev/theme-default"
   ]
 }

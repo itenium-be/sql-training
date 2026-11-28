@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Modal } from "react-bootstrap";
 import { StyleModule } from "style-mod";
-import { devfestHighlight, highlightSql } from "./sqlHighlight";
+import { editorHighlight, highlightSql } from "./sqlHighlight";
 
 export function SampleQuery({query, game, className}: {query: string; game: string; className?: string}) {
   const [open, setOpen] = useState(false);
@@ -51,6 +51,6 @@ function useIsClamped<T extends HTMLElement>() {
 
 function HighlightedSql({query, game}: {query: string; game: string}) {
   // Outside an editor nothing injects the highlight style's CSS rules.
-  useEffect(() => StyleModule.mount(document, devfestHighlight.module!), []);
+  useEffect(() => StyleModule.mount(document, editorHighlight.module!), []);
   return highlightSql(query, game).map((seg, i) => seg.className ? <span key={i} className={seg.className}>{seg.text}</span> : seg.text);
 }

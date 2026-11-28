@@ -29,6 +29,11 @@ services:
     environment:
       VITE_PORT: 3000
       VITE_HMR_CLIENT_PORT: 3000
+      VITE_THEME: ${THEME:-devfest}
+      VITE_EVENT_NAME: ${EVENT_NAME:-DevFest Paris}
+      VITE_EVENT_YEAR: ${EVENT_YEAR:-2026}
+      VITE_EVENT_DATE: ${EVENT_DATE:-27 November 2026}
+      VITE_EVENT_VENUE: ${EVENT_VENUE:-La Fabrique de la Connaissance}
     ports:
       - 3000:3000
     develop:
@@ -42,6 +47,9 @@ services:
         - path: ./sql-front/index.html
           action: sync
           target: /usr/src/app/index.html
+        - path: ./themes
+          action: sync
+          target: /usr/src/themes
         - path: ./sql-front/package.json
           action: rebuild
 
@@ -62,6 +70,8 @@ services:
     build:
       target: build
     command: bunx slidev --port 3030 --remote
+    environment:
+      VITE_THEME: ${THEME:-devfest}
     ports:
       - 3030:3030
     develop:
@@ -72,5 +82,8 @@ services:
           ignore:
             - node_modules/
             - dist/
+        - path: ./themes
+          action: sync
+          target: /usr/src/themes
         - path: ./slides/package.json
           action: rebuild

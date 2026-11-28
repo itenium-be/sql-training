@@ -45,7 +45,7 @@ export function OverviewTab({ overview, entities, now }: { overview: AdminOvervi
     return (
       <>
         <div className="adm-banner"><Badge bg="warning" text="dark">LOBBY</Badge>
-          <div><strong style={{ color: 'var(--df-cream)' }}>Players are registering.</strong> <span className="adm-sub">Hit Running when the room is ready.</span></div></div>
+          <div><strong style={{ color: 'var(--df-strong)' }}>Players are registering.</strong> <span className="adm-sub">Hit Running when the room is ready.</span></div></div>
         <div className="adm-grid3" style={{ marginBottom: 14 }}>
           <Stat label="Registered" value={stats.registered} />
           <Stat label="Avatar chosen" value={<>{stats.avatarsChosen}<span className="adm-sub"> / {stats.registered}</span></>} />
@@ -74,7 +74,7 @@ export function OverviewTab({ overview, entities, now }: { overview: AdminOvervi
     return (
       <>
         <div className="adm-banner"><Badge bg="secondary">ENDED</Badge>
-          <div><strong style={{ color: 'var(--df-cream)' }}>Game over.</strong> <span className="adm-sub">Solutions are on the Exercises tab.</span></div></div>
+          <div><strong style={{ color: 'var(--df-strong)' }}>Game over.</strong> <span className="adm-sub">Solutions are on the Exercises tab.</span></div></div>
         <div className="adm-grid3" style={{ marginBottom: 14 }}>
           <Stat label="🥇 Winner" value={ranked[0]?.name ?? '—'} note={ranked[0] && `${ranked[0].total} pts · ${ranked[0].solved}/${total}`} />
           <Stat label="Hardest exercise" value={hardest ? `#${hardest.id}` : '—'} note={hardest && `${hardest.desc} · ${hardest.done}/${hardest.attempted} solved`} />
@@ -86,7 +86,7 @@ export function OverviewTab({ overview, entities, now }: { overview: AdminOvervi
             <div key={r.name} style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '7px 0' }}>
               <span style={{ width: 28 }}>{['🥇', '🥈', '🥉'][i]}</span>
               <Avatar index={avatarIndex(asPlayer(r.name))} label={r.name} size={32} />
-              <strong style={{ color: 'var(--df-cream)' }}>{r.name}</strong>
+              <strong style={{ color: 'var(--df-strong)' }}>{r.name}</strong>
               <span className="adm-awval" style={{ marginLeft: 'auto' }}>{r.total}</span>
               <span className="adm-sub">{r.solved}/{total}</span>
             </div>
@@ -102,7 +102,7 @@ export function OverviewTab({ overview, entities, now }: { overview: AdminOvervi
   return (
     <>
       <div className="adm-banner"><Badge bg="warning" text="dark">LIVE</Badge>
-        <div><strong style={{ color: 'var(--df-cream)' }}>Game running.</strong> <span className="adm-sub">The live pulse of the room.</span></div></div>
+        <div><strong style={{ color: 'var(--df-strong)' }}>Game running.</strong> <span className="adm-sub">The live pulse of the room.</span></div></div>
       <div className="adm-grid3" style={{ marginBottom: 14 }}>
         <Stat label="Active now" value={<>{stats.activeNow}<span className="adm-sub"> / {stats.registered}</span></>} note={`${stats.idle} idle`} />
         <Stat label="Submissions / min" value={stats.submissionsPerMin} />
@@ -127,7 +127,7 @@ export function OverviewTab({ overview, entities, now }: { overview: AdminOvervi
           {feed.map(s => (
             <div key={s.id} style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '5px 0', fontSize: '.88rem' }}>
               <Avatar index={avatarIndex(asPlayer(s.player))} label={s.player} size={24} />
-              <strong style={{ color: 'var(--df-cream)' }}>{s.player}</strong>
+              <strong style={{ color: 'var(--df-strong)' }}>{s.player}</strong>
               <span className="adm-sub">{s.correct ? 'solved' : 'wrong on'} #{s.exerciseid}</span>
               {s.correct
                 ? <Badge bg="warning" text="dark" style={{ marginLeft: 'auto' }}>✓</Badge>

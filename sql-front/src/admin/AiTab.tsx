@@ -17,7 +17,7 @@ function SuspectRow({ s, onDisqualify }: { s: AiSuspect; onDisqualify: AiTabProp
       <button type="button" className="adm-ai-hd" onClick={() => setOpen(!open)} aria-expanded={open}>
         <Avatar index={avatarIndex({ id: s.id, name: s.player, avatar: s.avatar })} label={s.player} size={38} />
         <div className="adm-ai-main">
-          <strong style={{ color: 'var(--df-cream)' }}>{s.disqualified ? <s>{s.player}</s> : s.player}</strong>
+          <strong style={{ color: 'var(--df-strong)' }}>{s.disqualified ? <s>{s.player}</s> : s.player}</strong>
           <span className="adm-sub"> {s.correct}/{s.attempts} correct</span>
           <div className="adm-ai-tells">
             {tellBadges(s).map(b => <span key={b.label} className={`adm-ai-tell ${b.hard ? 'adm-ai-hard' : 'adm-ai-soft'}`}>{b.label}</span>)}

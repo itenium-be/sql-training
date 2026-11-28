@@ -1,4 +1,5 @@
 import { Button } from "react-bootstrap";
+import { event } from "./event";
 import { ArrowIcon, BoltIcon, CalendarIcon, CheckIcon, CodeIcon, DatabaseIcon, HexagonIcon, LeafIcon } from "./layout/Icons";
 
 export function Intro({onStart}: {onStart: () => void}) {
@@ -10,13 +11,13 @@ export function Intro({onStart}: {onStart: () => void}) {
 
       <div className="df-pill df-eyebrow">
         <CalendarIcon size={18} />
-        <span>27 November 2026 · La Fabrique de la Connaissance</span>
+        <span>{event.date} · {event.venue}</span>
       </div>
 
       <h1 className="df-title">
         <span className="df-title-plain">SQL Showdown</span>
-        <span className="df-gradient-gold">DevFest Paris</span>
-        <span className="df-gradient-copper">Edition.</span>
+        <span className="df-gradient-1">{event.name}</span>
+        <span className="df-gradient-2">Edition.</span>
       </h1>
 
       <p className="df-lead">
@@ -35,10 +36,10 @@ export function Intro({onStart}: {onStart: () => void}) {
 }
 
 const STAMPS = [
-  {label: 'CORRECT', sub: 'RIGHT ANSWER', color: '#a9c97a', rotate: -7, Icon: CheckIcon},
-  {label: 'FASTEST', sub: 'FIRST TO SOLVE', color: '#e9b44c', rotate: 4, Icon: BoltIcon},
-  {label: 'SHORTEST', sub: 'FEWEST CHARS', color: '#d8862f', rotate: -3, Icon: CodeIcon},
-  {label: 'LEANEST', sub: 'FEWEST READS', color: '#f0d28a', rotate: 6, Icon: LeafIcon},
+  {label: 'CORRECT', sub: 'RIGHT ANSWER', color: 'var(--df-success)', rotate: -7, Icon: CheckIcon},
+  {label: 'FASTEST', sub: 'FIRST TO SOLVE', color: 'var(--df-accent)', rotate: 4, Icon: BoltIcon},
+  {label: 'SHORTEST', sub: 'FEWEST CHARS', color: 'var(--df-cta-1)', rotate: -3, Icon: CodeIcon},
+  {label: 'LEANEST', sub: 'FEWEST READS', color: 'var(--df-highlight)', rotate: 6, Icon: LeafIcon},
 ];
 
 function Stamps() {

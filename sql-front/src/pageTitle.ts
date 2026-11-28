@@ -1,3 +1,5 @@
+import { event } from './event';
+
 export function pageTitle(pathname: string): string {
   if (pathname.startsWith('/admin')) {
     return 'Admin · SQL Showdown';
@@ -8,5 +10,5 @@ export function pageTitle(pathname: string): string {
   if (pathname.startsWith('/tutorial')) {
     return 'How it works · SQL Showdown';
   }
-  return 'SQL Showdown · DevFest Paris';
+  return `SQL Showdown · ${event.name}`;
 }

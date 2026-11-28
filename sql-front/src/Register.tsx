@@ -16,14 +16,14 @@ export function Register() {
       <div className="df-eyebrow">Join the showdown</div>
       <h1 className="df-title df-regscreen-title">
         <span className="df-title-plain">Add yourself </span>
-        <span className="df-gradient-gold">to the table</span>
+        <span className="df-gradient-1">to the table</span>
       </h1>
 
       <div className="df-sqlcard">
         <div className="df-sqlcard-head">
-          <span className="df-sqlcard-dot" style={{ background: '#b2472a' }} />
-          <span className="df-sqlcard-dot" style={{ background: '#e9b44c' }} />
-          <span className="df-sqlcard-dot" style={{ background: '#a9c97a' }} />
+          <span className="df-sqlcard-dot" style={{ background: 'var(--df-cta-2)' }} />
+          <span className="df-sqlcard-dot" style={{ background: 'var(--df-accent)' }} />
+          <span className="df-sqlcard-dot" style={{ background: 'var(--df-success)' }} />
           <span className="df-sqlcard-file">register.sql</span>
         </div>
 

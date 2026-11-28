@@ -62,6 +62,24 @@ Android phone:
 2. Phone: **Settings → Network & internet → Hotspot & tethering → USB tethering** on.
 3. Router: **Internet → Tethering → Connect**.
 
+### Event & theme
+
+Add to your local `.env` and re-run `./deploy.sh` (forwarded to the minipc build):
+
+```sh
+THEME=synthwave
+EVENT_NAME="Devoxx"
+EVENT_YEAR=2027
+EVENT_DATE="8 October 2027"
+EVENT_VENUE="Kinepolis Antwerp"
+```
+
+Themes: `devfest` (default, warm gold), `terminal` (green CRT), `synthwave` (neon), `blueprint` (technical drawing), `brutalist` (light, yellow/black).
+The theme applies to both the game and the slides; tokens live in `themes/tokens.css`.
+
+Preview a theme in the browser with `?theme=<name>` on the game or the slides (remembered in localStorage, shared by both, `?theme=default` resets).
+For local `bun run dev`, set `VITE_THEME`, `VITE_EVENT_NAME`, ... in `sql-front/.env.local` (`VITE_THEME` in `slides/.env.local`).
+
 ### Reset
 
 ```sh

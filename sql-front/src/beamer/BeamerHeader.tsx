@@ -1,4 +1,5 @@
 import { DatabaseIcon } from '../layout/Icons';
+import { event } from '../event';
 
 export type BeamerView = 'players' | 'exercises' | 'you';
 
@@ -9,7 +10,7 @@ export function BeamerHeader({view, onSwitch, bare = false, showYou = false}: {v
         <>
           <span className="bm-head-mark"><DatabaseIcon size={48} /></span>
           <div>
-            <div className="bm-eyebrow">DevFest Paris 2026 · Live</div>
+            <div className="bm-eyebrow">{event.name} {event.year} · Live</div>
             <div className="bm-title">SQL Showdown</div>
           </div>
         </>

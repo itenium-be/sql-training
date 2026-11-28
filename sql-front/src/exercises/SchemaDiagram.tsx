@@ -1,20 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import { diagrams, toMermaid } from "./diagrams";
+import { cssVar, themes, type ThemeName } from "../event";
 
-const themeVariables = {
-  darkMode: true,
-  fontFamily: "'Plus Jakarta Sans', system-ui, sans-serif",
-  background: '#1f170f',
-  mainBkg: '#241a11',
-  primaryColor: '#241a11',
-  primaryBorderColor: '#4a3820',
-  nodeBorder: '#4a3820',
-  primaryTextColor: '#f0e2c2',
-  textColor: '#d6c49e',
-  titleColor: '#e9b44c',
-  lineColor: '#c47a35',
-  tertiaryColor: '#16100a',
-};
+function themeVariables() {
+  const theme = document.documentElement.dataset.theme as ThemeName | undefined;
+  return {
+    darkMode: themes[theme ?? 'devfest']?.mode !== 'light',
+    fontFamily: cssVar('--df-font'),
+    background: cssVar('--df-bg-raised'),
+    mainBkg: cssVar('--df-surface'),
+    primaryColor: cssVar('--df-surface'),
+    primaryBorderColor: cssVar('--df-border'),
+    nodeBorder: cssVar('--df-border'),
+    primaryTextColor: cssVar('--df-strong'),
+    textColor: cssVar('--df-text'),
+    titleColor: cssVar('--df-accent'),
+    lineColor: cssVar('--df-accent-2'),
+    tertiaryColor: cssVar('--df-bg'),
+  };
+}
 
 export function SchemaDiagram({ game }: { game: string }) {
   const model = diagrams[game];
@@ -27,7 +31,7 @@ export function SchemaDiagram({ game }: { game: string }) {
     (async () => {
       try {
         const mermaid = (await import('mermaid')).default;
-        mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables, er: { useMaxWidth: true } });
+        mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables: themeVariables(), er: { useMaxWidth: true } });
         const { svg } = await mermaid.render(`df-er-${game}`, toMermaid(model));
         if (active && host.current) host.current.innerHTML = svg;
       } catch (err) {

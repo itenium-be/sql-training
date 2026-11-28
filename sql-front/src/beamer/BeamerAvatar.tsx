@@ -5,9 +5,9 @@ import { avatarUrl } from '../avatars';
 export type Ring = 'gold' | 'you' | 'border';
 
 const ringStyle: Record<Ring, CSSProperties> = {
-  gold: {borderColor: 'var(--df-gold)', boxShadow: '0 0 0 6px rgba(233,180,76,0.2), 0 0 60px rgba(233,180,76,0.25)'},
-  you: {borderColor: 'var(--df-gold)', boxShadow: '0 0 0 5px rgba(233,180,76,0.2)'},
-  border: {borderColor: 'var(--df-gold)'},
+  gold: {borderColor: 'var(--df-accent)', boxShadow: '0 0 0 6px rgba(var(--df-accent-rgb),0.2), 0 0 60px rgba(var(--df-accent-rgb),0.25)'},
+  you: {borderColor: 'var(--df-accent)', boxShadow: '0 0 0 5px rgba(var(--df-accent-rgb),0.2)'},
+  border: {borderColor: 'var(--df-accent)'},
 };
 
 function initial(name: string) {
